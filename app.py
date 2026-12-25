@@ -7,6 +7,7 @@ den Einfluss von Geduld, Horizont, Rundenlänge, festen Kosten, Außenoption und
 Lauffähig mit: streamlit run app.py
 """
 
+import math
 import time
 
 import streamlit as st
@@ -216,7 +217,7 @@ with tabs[1]:
         st.caption("Fehler |Anteil bei Horizont T − Formel| für vier Paare (δ₁; δ₂), exakt gerechnet bis T = 400; in der Tabelle die Messreihe bis T = 2 000 (Gleitkomma) und T = 500 in Brüchen.")
         st.plotly_chart(build_convergence(_convergence_curves()), width="stretch", key="e1_chart")
         st.dataframe([{"(δ₁; δ₂)": f"({de(r['d1'], 2)}; {de(r['d2'], 2)})", "Formel": pct(r["limit"], 2), "T = 10": pct(r["x10"], 2), "T = 11": pct(r["x11"], 2), "kleinstes T, Fehler < 10⁻⁶": r["settled"],
-                       "vorhergesagt": round(r["predicted"]), "Fehler bei T = 500 (Brüche)": ev.sci(r["err500"]) if r["err500"] else "0"} for r in grid["settle"]], hide_index=True, width="stretch")
+                       "vorhergesagt": math.ceil(r["predicted"]), "Fehler bei T = 500 (Brüche)": ev.sci(r["err500"]) if r["err500"] else "0"} for r in grid["settle"]], hide_index=True, width="stretch")
         kind, text = ev.verdict_e1(grid["settle"])
         getattr(st, kind)(text)
 
@@ -352,7 +353,7 @@ st.markdown(
 | **Linearer Nutzen (quasilinear)** | Mit Krümmung ändert sich das Ergebnis (Reiter Lösungskonzepte); die Wahl der Nutzenfunktion ist nicht gemessen | – |
 | **Geduld als Diskontfaktor oder feste Kosten** | Beide Modelle geben verschiedene Ergebnisse (Experiment 4); welches zu einer echten Standzeit passt, sagt die Demo nicht | – |
 | **Keine Daten echter Verhandler** | Die Experimente zeigen das Modell, nicht das Verhalten von Betrieben | – |
-| **Nash-Verhandlung im Maschinellen Lernen** | Nash-Lösung und Maßstabsinvarianz kommen auch als Gewichtung von Zielen beim Mehraufgaben-Lernen vor (Nash-MTL, Navon u. a., ICML 2022, nicht im Volltext gelesen); dort nur als Einordnung | – |
+| **Nash-Verhandlung im Maschinellen Lernen** | Nash-Lösung und Maßstabsinvarianz kommen auch als Gewichtung von Zielen beim Mehraufgaben-Lernen vor (Nash-MTL, Navon u. a., ICML 2022, arXiv:2202.01017); dort nur als Einordnung | – |
 """
 )
 
@@ -432,12 +433,15 @@ $$ \text{Kalai–Smorodinsky: } \frac{u_1}{\bar u_1} = \frac{u_2 - d_2}{\bar u_2
 
 $$ x_{\text{Nash}} = \frac{1}{1+a}, \qquad x_1 = \frac{1-\delta_2^{1/a}}{1-\delta_1\,\delta_2^{1/a}} $$
 
-**Lernregeln:** Hedge mit Lernrate $\eta_t = \eta_0/\sqrt{t}$ und Regret Matching mit den kumulierten Regrets $R_t(i)$:
+**Lernregeln:** Hedge mit Lernrate $\eta_t = \eta_0/\sqrt{t}$ und Regret Matching mit den kumulierten Regrets $R_t(i)$. Nach Runde $t$ gilt für die nächste Runde:
 
-$$ p_t(i) \;\propto\; \exp\Big(\eta_t \sum_{s<t} u_s(i)\Big), \qquad p_t(i) \;\propto\; \max\big(R_t(i),\, 0\big) $$
+$$ p_{t+1}(i) \;\propto\; \exp\Big(\eta_t \sum_{s\le t} u_s(i)\Big), \qquad p_{t+1}(i) \;\propto\; \max\big(R_t(i),\, 0\big) $$
 
-**Quellen.** Die Formeln sind durch die unabhängigen Rechenwege der Tests (Brüche, lineares Gleichungssystem, geschlossene Summe, Aufzählung aller Rasterangebote, scipy) und die Messungen der Experimente gestützt. Literaturangaben
-(Nash 1950; Rubinstein 1982; Binmore, Rubinstein, Wolinsky 1986; Kalai und Smorodinsky 1975; Kalai 1977) wurden für diese Demo nicht im Volltext gelesen.
+In der ersten Runde ist $p_1$ die Gleichverteilung; bei Regret Matching auch dann, wenn kein Regret positiv ist.
+
+**Quellen.** Die Formeln sind durch die unabhängigen Rechenwege der Tests (Brüche, lineares Gleichungssystem, geschlossene Summe, Aufzählung aller Rasterangebote, scipy) und die Messungen der Experimente gestützt. Am Text geprüft sind
+Rubinstein (1982, Econometrica 50) und Binmore, Rubinstein, Wolinsky (1986, RAND Journal of Economics 17; Grenzfall kurzer Runden und Außenoption) sowie die Übersicht über die Lösungskonzepte von
+Thomson (2009, RCER Working Paper 554). Nash (1950), Kalai und Smorodinsky (1975) und Kalai (1977) werden hier nach Thomson (2009) zitiert.
         """
     )
 

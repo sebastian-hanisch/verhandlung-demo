@@ -137,7 +137,7 @@ ASSUMPTIONS_MARKDOWN = """**Annahmen**
 
 **Bekannte Probleme und Unsicherheiten**
 
-- **Quellen:** Nash 1950, Rubinstein 1982, Binmore, Rubinstein und Wolinsky 1986, Kalai und Smorodinsky 1975, Kalai 1977 und die übrige Literatur wurden für diese Demo nicht im Volltext gelesen; die Formeln stützen sich auf die Messungen und die unabhängigen Rechenwege der Tests.
+- **Quellen:** Am Text geprüft sind Rubinstein (1982, *Econometrica* 50), Binmore, Rubinstein und Wolinsky (1986, *RAND Journal of Economics* 17; Grenzfall kurzer Runden und Außenoption) und die Übersicht über die Lösungskonzepte von Thomson (2009, RCER Working Paper 554). Nash (1950), Kalai und Smorodinsky (1975) und Kalai (1977) werden nach Thomson (2009) zitiert. Die Formeln stützen sich außerdem auf die Messungen und die unabhängigen Rechenwege der Tests.
 - **Lernergebnisse** hängen an der Lernrate und, bei Regret Matching, am Zufalls-Seed; in den Tabellen stehen sie als Bänder über vier Zufalls-Seeds, der Lernlauf der App zeigt einen einzelnen Lauf mit seinem Zufalls-Seed.
 - **Kalai–Smorodinsky und utilitaristisch** rechnen auf der Menge der Einigungen, in denen der Spediteur seinen Drohpunkt erreicht; bei Gleichstand des utilitaristischen Maßes gilt der kleinste Anteil des Verladers.
 - **Nur mit Standard-Schnittstellen geprüft:** AppTest und Rechenwege; ein Durchlauf im Browser mit echten Mausklicks ist nicht Teil der Tests.

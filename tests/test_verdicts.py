@@ -120,7 +120,7 @@ GRID = ev.load_grid()
 @pytest.mark.skipif(GRID is None, reason="data/negotiation_grid.json fehlt")
 def test_experiment_verdicts_quote_the_measured_rows():
     e1 = ev.verdict_e1(GRID["settle"])[1]
-    assert "(0,90; 0,90): 126 gemessen, 131 vorhergesagt" in e1 and "(0,99; 0,99): 1307 gemessen, 1375 vorhergesagt" in e1 and "höchstens um 5,2 %" in e1 and "höchstens T = 2000" in e1
+    assert "(0,90; 0,90): 126 gemessen, 132 vorhergesagt" in e1 and "(0,99; 0,99): 1307 gemessen, 1375 vorhergesagt" in e1 and "höchstens um 5,2 %" in e1 and "höchstens T = 2000" in e1
     e2 = ev.verdict_e2(GRID["bound3"], GRID["bound_more_a"], GRID["bound_more_b"], GRID["rule_gap"])[1]
     assert "60 von 60 Zellen" in e2 and "196 von 200" in e2 and "die 4 Ausnahmen" in e2 and "größtes Verhältnis 0,82" in e2 and "allen 12 Zellen (4 Paare, G = 10, 100, 1000) genau 1/G" in e2
     e3 = ev.verdict_e3(GRID["rounds"])[1]

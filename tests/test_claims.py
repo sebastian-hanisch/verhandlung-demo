@@ -44,7 +44,7 @@ def patience_table() -> list[str]:
 
 
 def settle_table(grid) -> list[str]:
-    return [f"| {_c(r['d1'], 2)}; {_c(r['d2'], 2)} | {_p(r['limit'], 2)} | {_p(r['x10'], 2)} | {_p(r['x11'], 2)} | {r['settled']} | {round(r['predicted'])} |" for r in grid["settle"]]
+    return [f"| {_c(r['d1'], 2)}; {_c(r['d2'], 2)} | {_p(r['limit'], 2)} | {_p(r['x10'], 2)} | {_p(r['x11'], 2)} | {r['settled']} | {ev.predicted_rounds(r['predicted'])} |" for r in grid["settle"]]
 
 
 def bound_table(grid) -> list[str]:
@@ -137,8 +137,8 @@ def numbers(grid) -> dict:
     return {
         "x1_default": _p(a.x1, 1), "x2_default": _p(a.x2, 1), "x1_hook": _p(ah.x1, 1), "hook_pp": _c(100 * (ah.x1 - a.x1), 2),
         "slope_05": _c(slopes[0.5], 2), "slope_09": _c(slopes[0.9], 2), "slope_099": _c(slopes[0.99], 2),
-        "x1_t10": _p(settle[(0.9, 0.9)]["x10"], 2), "x1_t11": _p(settle[(0.9, 0.9)]["x11"], 2), "settled_09": str(settle[(0.9, 0.9)]["settled"]), "predicted_09": str(round(settle[(0.9, 0.9)]["predicted"])),
-        "settled_099": str(settle[(0.99, 0.99)]["settled"]), "predicted_099": str(round(settle[(0.99, 0.99)]["predicted"])),
+        "x1_t10": _p(settle[(0.9, 0.9)]["x10"], 2), "x1_t11": _p(settle[(0.9, 0.9)]["x11"], 2), "settled_09": str(settle[(0.9, 0.9)]["settled"]), "predicted_09": str(ev.predicted_rounds(settle[(0.9, 0.9)]["predicted"])),
+        "settled_099": str(settle[(0.99, 0.99)]["settled"]), "predicted_099": str(ev.predicted_rounds(settle[(0.99, 0.99)]["predicted"])),
         "bound_total": str(total), "bound_ok": str(ok), "bound_exc": str(total - ok), "bound_worst3": _c(grid["bound3"]["worst"], 2),
         "fp10": str(fixed[(10, "A")]["count"]), "fp50a": str(fixed[(50, "A")]["count"]), "fp50r": str(fixed[(50, "R")]["count"]), "fp20r": str(fixed[(20, "R")]["count"]),
         "ult_a": _p(Ra.grid_share_first("9/10", "9/10", 1, 10, True), 1), "ult_r10": _p(Ra.grid_share_first("9/10", "9/10", 1, 10, False), 1), "ult_r100": _p(Ra.grid_share_first("9/10", "9/10", 1, 100, False), 1),
@@ -184,7 +184,7 @@ def test_readme_numbers_appear_in_the_readme(grid):
 def test_h1_the_formula_and_the_default(grid):
     n = numbers(grid)
     assert n["x1_default"] == "52,6 %" and n["x2_default"] == "47,4 %" and R.rubinstein_share(F(9, 10), F(9, 10)) == F(10, 19)
-    assert (n["settled_09"], n["predicted_09"], n["settled_099"], n["predicted_099"]) == ("126", "131", "1307", "1375")
+    assert (n["settled_09"], n["predicted_09"], n["settled_099"], n["predicted_099"]) == ("126", "132", "1307", "1375")
     assert (n["x1_t10"], n["x1_t11"]) == ("34,28 %", "69,15 %")
 
 

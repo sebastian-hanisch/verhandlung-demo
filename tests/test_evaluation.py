@@ -76,7 +76,7 @@ def test_horizon_curve_matches_the_single_runs():
 
 def test_settle_row_on_the_first_pair():
     row = ev.settle_row(0.9, 0.9)
-    assert row["settled"] == 126 and round(row["predicted"]) == 131 and row["limit"] == pytest.approx(10 / 19)
+    assert row["settled"] == 126 and ev.predicted_rounds(row["predicted"]) == 132 and row["limit"] == pytest.approx(10 / 19)
     assert row["x10"] == pytest.approx(0.3428008, abs=1e-6) and row["x11"] == pytest.approx(0.6914793, abs=1e-6) and row["err500"] < 1e-20
 
 
@@ -211,3 +211,10 @@ def test_closed_form_of_the_distance_for_random_pairs():
             m = T // 2
             assert diff == (d2 * (1 - d1) * q ** m / (1 - q) if T % 2 else -(1 - d2) * q ** m / (1 - q))
             assert diff >= 0 if T % 2 else diff <= 0
+
+
+def test_predicted_rounds_is_the_smallest_whole_horizon_below_the_tolerance():
+    """Die Spalte „vorhergesagt“ ist das kleinste ganze T mit (δ₁δ₂)^(T/2) < 10⁻⁶, nicht der gerundete reelle Wert (131,13 bei (0,9; 0,9) ergäbe sonst 131, obwohl 131 die Ungleichung nicht erfüllt)."""
+    for d1, d2 in C.E1_PAIRS:
+        n = ev.predicted_rounds(R.error_bound_rounds(d1, d2, 1e-6))
+        assert (d1 * d2) ** (n / 2) < 1e-6 <= (d1 * d2) ** ((n - 1) / 2), (d1, d2, n)

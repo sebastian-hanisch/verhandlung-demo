@@ -524,9 +524,14 @@ def _pair(d1: float, d2: float) -> str:
     return f"({de(d1, 2)}; {de(d2, 2)})"
 
 
+def predicted_rounds(x: float) -> int:
+    """Kleinstes ganzzahliges T zur reellen Vorhersage x aus (δ₁δ₂)^(T/2) < Toleranz: aufgerundet, weil T die Ungleichung T > x erfüllen muss."""
+    return math.ceil(x)
+
+
 def verdict_e1(rows: list) -> tuple:
-    parts = [f"{_pair(r['d1'], r['d2'])}: {r['settled']} gemessen, {round(r['predicted'])} vorhergesagt" for r in rows]
-    worst = max(abs(r["predicted"] / r["settled"] - 1) for r in rows)
+    parts = [f"{_pair(r['d1'], r['d2'])}: {r['settled']} gemessen, {predicted_rounds(r['predicted'])} vorhergesagt" for r in rows]
+    worst = max(abs(predicted_rounds(r["predicted"]) / r["settled"] - 1) for r in rows)
     return "info", (f"Kleinstes T, ab dem der Fehler gegen die Formel für alle größeren T bis {C.E1_TMAX} unter 10⁻⁶ bleibt, je Paar (δ₁; δ₂): " + "; ".join(parts) + f". Die Vorhersage aus (δ₁δ₂)^(T/2) < 10⁻⁶ "
                     f"weicht in diesen {len(rows)} Paaren höchstens um {de(100 * worst, 1)} % ab. Bei δ₁ = δ₂ = 0,99 sind es {rows[1]['settled']} Runden; der Regler erlaubt höchstens T = {C.T_MAX}.")
 

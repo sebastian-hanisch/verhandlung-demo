@@ -68,7 +68,7 @@ def test_the_four_exceptions_are_unconverged_horizons(grid):
 
 def test_the_headline_numbers_of_the_experiments(grid):
     settle = {(r["d1"], r["d2"]): r for r in grid["settle"]}
-    assert [settle[p]["settled"] for p in C.E1_PAIRS] == [126, 1307, 99, 36] and [round(settle[p]["predicted"]) for p in C.E1_PAIRS] == [131, 1375, 101, 35]
+    assert [settle[p]["settled"] for p in C.E1_PAIRS] == [126, 1307, 99, 36] and [ev.predicted_rounds(settle[p]["predicted"]) for p in C.E1_PAIRS] == [132, 1375, 101, 35]
     assert grid["outside_scan"] == {"cells": 2400, "diff": 0} and max(grid["outside_check"].values()) < 3e-5
     fixed = {(r["d1"], r["d2"], r["g"], r["rule"]): r for r in grid["fixed"]}
     assert [fixed[(0.9, 0.9, g, "A")]["count"] for g in (10, 20, 50, 100)] == [9, 2, 7, 6] and [fixed[(0.9, 0.9, g, "R")]["count"] for g in (10, 20, 50, 100)] == [9, 1, 9, 4]

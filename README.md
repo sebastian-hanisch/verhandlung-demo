@@ -57,7 +57,7 @@ Alle Zahlen stehen in `tests/test_claims.py` (Tabellen Zeile für Zeile in der R
 
 | Hypothese | Ergebnis | Befund (Bedingung) |
 |---|---|---|
-| **H1** Die Formel (1 − δ₂)/(1 − δ₁δ₂) ist der Grenzwert der Rückwärtsinduktion; der Fehler fällt wie (δ₁δ₂)^(T/2) | Ja | exakt in Brüchen für T = 1 bis 40 gleich der geschlossenen Summe; Fehler bei T = 500 und 501 unter 10⁻²⁰ (Paare (0,9; 0,9), (0,95; 0,8), (0,5; 0,9), (0,8; 0,95)); kleinstes T für Fehler < 10⁻⁶: 126 gemessen, 131 vorhergesagt bei (0,9; 0,9) |
+| **H1** Die Formel (1 − δ₂)/(1 − δ₁δ₂) ist der Grenzwert der Rückwärtsinduktion; der Fehler fällt wie (δ₁δ₂)^(T/2) | Ja | exakt in Brüchen für T = 1 bis 40 gleich der geschlossenen Summe; Fehler bei T = 500 und 501 unter 10⁻²⁰ (Paare (0,9; 0,9), (0,95; 0,8), (0,5; 0,9), (0,8; 0,95)); kleinstes T für Fehler < 10⁻⁶: 126 gemessen, 132 vorhergesagt bei (0,9; 0,9) |
 | **H2** Ungerade T liegen nicht unter, gerade nicht über dem Grenzwert; T = 1 ist das Ultimatum | Ja | Geduld (0,9; 0,9), stetig: T = 10 gibt 34,28 %, T = 11 69,15 %, Grenzwert 52,63 %; die geschlossene Form des Abstands (📐-Expander) gilt exakt in Brüchen für 60 Zufallspaare mit Geduld 0 bis 0,98 und T = 1 bis 14 |
 | **H3** Raster: Fehler ≤ 1/((1 − δ₁δ₂)·G); mehrere stationäre Gleichgewichte; hängt an der Gleichstandsregel | Ja, mit Ausnahmen | Schranke in 196 von 200 Zellen; die 4 Ausnahmen sind δ₁ = δ₂ = 0,99, G = 10 000 bei T = 400 und 401 (T noch nicht konvergiert); bis zu 9 stationäre Gleichgewichte; Regel A gegen R: größter Unterschied über T = 1 bis 60 in allen 12 Zellen (4 Paare, G = 10, 100, 1 000) genau 1/G |
 | **H4** Δ → 0 mit gleicher Rate: Anteil → r₂/(r₁ + r₂) (Nash mit Gewichten 1/r); der Vorteil des Zuerstbietens sinkt linear in Δ | Ja | (1; 2) je Tag, Verlader bietet zuerst: Runden von 1 Tag 91,00 %, 1 Stunde 68,05 %, 1 Minute 66,69 %, Grenzwert 66,67 %; Vorteil bei Raten (1; 1) von 0,0500 (Δ = 0,1) auf 0,000500 (Δ = 0,001) |
@@ -83,7 +83,7 @@ Alle Zahlen stehen in `tests/test_claims.py` (Tabellen Zeile für Zeile in der R
 
 | (δ₁; δ₂) | Formel | T = 10 | T = 11 | kleinstes T | vorhergesagt |
 |---|---|---|---|---|---|
-| 0,90; 0,90 | 52,63 % | 34,28 % | 69,15 % | 126 | 131 |
+| 0,90; 0,90 | 52,63 % | 34,28 % | 69,15 % | 126 | 132 |
 | 0,99; 0,99 | 50,25 % | 4,80 % | 95,24 % | 1307 | 1375 |
 | 0,95; 0,80 | 83,33 % | 62,20 % | 87,56 % | 99 | 101 |
 | 0,50; 0,90 | 18,18 % | 17,85 % | 19,69 % | 36 | 35 |
@@ -251,13 +251,13 @@ Spielen und ist kein Befund darüber, wie echte Verhandler handeln.
 
 **Bekannte Probleme und Unsicherheiten**
 
-- **Quellen:** Nash 1950, Rubinstein 1982, Binmore, Rubinstein und Wolinsky 1986, Kalai und Smorodinsky 1975, Kalai 1977 und die übrige Literatur wurden für diese Demo nicht im Volltext gelesen; die Formeln stützen sich auf die Messungen und die unabhängigen Rechenwege der Tests.
+- **Quellen:** Am Text geprüft sind Rubinstein (1982, *Econometrica* 50), Binmore, Rubinstein und Wolinsky (1986, *RAND Journal of Economics* 17; Grenzfall kurzer Runden und Außenoption) und die Übersicht über die Lösungskonzepte von Thomson (2009, RCER Working Paper 554). Nash (1950), Kalai und Smorodinsky (1975) und Kalai (1977) werden nach Thomson (2009) zitiert. Die Formeln stützen sich außerdem auf die Messungen und die unabhängigen Rechenwege der Tests.
 - **Lernergebnisse** hängen an der Lernrate und, bei Regret Matching, am Zufalls-Seed; in den Tabellen stehen sie als Bänder über vier Zufalls-Seeds, der Lernlauf der App zeigt einen einzelnen Lauf mit seinem Zufalls-Seed.
 - **Kalai–Smorodinsky und utilitaristisch** rechnen auf der Menge der Einigungen, in denen der Spediteur seinen Drohpunkt erreicht; bei Gleichstand des utilitaristischen Maßes gilt der kleinste Anteil des Verladers.
 - **Nur mit Standard-Schnittstellen geprüft:** AppTest und Rechenwege; ein Durchlauf im Browser mit echten Mausklicks ist nicht Teil der Tests.
 
 Negative und gemischte Befunde stehen oben in der Tabelle: die Schranke für das Raster gilt in 196 von 200 Zellen und nicht in allen; die Hypothese H11 ist widerlegt; die Lernergebnisse sind nur als Bänder belastbar; H10 ist nicht geprüft.
-Nash-Lösung und Maßstabsinvarianz kommen auch als Gewichtung von Zielen beim Mehraufgaben-Lernen vor (Nash-MTL, Navon u. a., ICML 2022); das ist hier nur eine Einordnung, nicht im Volltext gelesen und nicht nachgebaut.
+Die Nash-Lösung und ihre Invarianz gegen Umskalierung des Nutzens kommen auch beim Mehraufgaben-Lernen vor: Nash-MTL (Navon u. a., ICML 2022, arXiv:2202.01017; gelesen Einleitung, Abschnitte 2 und 3.1) fasst das Kombinieren der Aufgaben-Gradienten als Verhandlungsspiel auf und nimmt die Nash-Lösung. Hier ist das nur eine Einordnung, nicht nachgebaut.
 
 ## Verifikation
 
@@ -265,7 +265,7 @@ Nash-Lösung und Maßstabsinvarianz kommen auch als Gewichtung von Zielen beim M
 - **Orakel und Eigenschaften:** siehe Methodik (`tests/test_oracle_rubinstein.py`, `test_oracle_raster.py`, `test_oracle_outside.py`, `test_oracle_solutions.py`, `test_oracle_learning.py`, `test_eigenschaften_verhandlung.py`); die Kopie `vhd_rng.py` hat einen Kopie-Test (`tests/test_copies.py`).
 - **Aussagen:** `tests/test_claims.py` hält die Zahlen dieser README fest (Tabellen Zeile für Zeile, Zahlen im Fließtext als Zeichenketten in der Rundung der App, die Preset-Hilfen als Teilsätze); `tests/test_verdicts.py` prüft die Zahlen im Text der Verdikte an von Hand gesetzten Werten; `tests/test_grid.py` prüft Aufbau, Zählungen und eine Probe der vorgerechneten Messreihen.
 - **Oberfläche:** AppTest für jedes Preset, den Permalink, jeden Knopf (auch den ▶️-Lernlauf je Spiel und Lernregel), jeden Regler am Minimum und Maximum einzeln und alle zusammen, die Reglermaxima T = 2 000, G = 10 000 und 50 000 Lernrunden; Layout (Schnellstart in der Seitenleiste, fester Kopf, aktives Preset hervorgehoben, jede Änderung eines Reglers hebt die Markierung auf), Footer, Laufzeit-Importe.
-- **Tests:** 349 Tests, die Suite läuft lokal im Test-venv in rund 2,5 Minuten.
+- **Tests:** 350 Tests, die Suite läuft lokal im Test-venv in rund 2,5 Minuten.
 - **Mutationsprüfung** des Kerns (`vhd_rubinstein.py`, `vhd_raster.py`, `vhd_outside.py`, `vhd_solutions.py`, `vhd_learning.py`; ohne die wörtliche Kopie `vhd_rng.py`): 352 Stellen, 347 gefangen, 5 gleichwertig, 0 offen (Zustand in `tests/mutation_state.json`). Gleichwertig sind: eine zusätzliche Schleifenrunde in `grid_fixed_points` (ein Anteil über 1 kann kein Gleichgewicht sein), der Zweig „aussteigen statt bieten“ der Variante B in `outside_backward` (er greift nie, weil der Halter dort immer mindestens o bekommt; getestet) und drei Stellen in der Bisektion (Gleichheit bei exakter Nullstelle, Gleichheit der Randwerte, 199 statt 200 Schritte). Auswertung, Verdikte und Oberfläche sind nicht mutiert; für sie stehen `test_verdicts.py`, `test_claims.py` und die AppTests.
 
 ## Dateistruktur
@@ -320,7 +320,7 @@ pip install -r requirements-dev.txt
 pytest tests/ -v
 ```
 
-Die Suite hat 349 Tests. Die Messreihen entstehen mit `python tools/make_grid.py` (rund 3 s auf acht Prozessen); `tests/test_grid.py` rechnet eine feste Probe nach und schlägt an, wenn Rechnung oder Konstanten die Messreihen überholt haben. Lokal läuft Python 3.14, die CI Python 3.12; unter 3.12 läuft die Suite erst in der CI (lokal nicht geprüft).
+Die Suite hat 350 Tests. Die Messreihen entstehen mit `python tools/make_grid.py` (rund 3 s auf acht Prozessen); `tests/test_grid.py` rechnet eine feste Probe nach und schlägt an, wenn Rechnung oder Konstanten die Messreihen überholt haben. Lokal läuft Python 3.14, die CI Python 3.12; unter 3.12 läuft die Suite erst in der CI (lokal nicht geprüft).
 
 Gebaut mit Streamlit, Plotly, NumPy und fpdf2.
 
