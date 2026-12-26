@@ -383,18 +383,6 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Lesehilfe.** Der Überschuss der Tour ist 1; Spieler 1 (Verlader) und Spieler 2 (Spediteur) teilen ihn. Der erste Anbieter bietet in den ungeraden Runden, der zweite in den geraden. Eine Einigung in Runde $t$ zählt mit
-$\delta_i^{\,t-1}$ (Geduld $\delta_i$) bzw. mit $-c_i (t-1)$ (feste Kosten).
-
-| Symbol | Bedeutung |
-|---|---|
-| $\delta_1, \delta_2$ | Diskontfaktoren (Geduld) des ersten und des zweiten Anbieters |
-| $T$, $v_t$ | Horizont; Wert des Anbieters der Runde $t$ in der Rückwärtsinduktion |
-| $c_i$ | feste Kosten je Runde |
-| $o$, $x_2^*$ | Außenoption; Rubinstein-Anteil des Antwortenden ohne Option |
-| $G$ | Raster der Angebote (Schritte $1/G$) |
-| $a$, $k$, $d_2$ | Krümmung, Maßstab und Drohpunkt des Spediteurs |
-
 **Rubinstein-Gleichgewicht** (unendlicher Horizont, teilspielperfekt):
 
 $$ x_1 = \frac{1-\delta_2}{1-\delta_1\delta_2}, \qquad x_2 = \frac{\delta_2\,(1-\delta_1)}{1-\delta_1\delta_2} $$
